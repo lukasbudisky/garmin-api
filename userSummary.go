@@ -31,7 +31,7 @@ func (u *userSummaryClient) Daily(date string) (*json.RawMessage, error) {
 	}
 
 	query := request.URL.Query()
-	query.Add("date", parsedTime.Format(parseLayout))
+	query.Add("calendarDate", parsedTime.Format(parseLayout))
 	request.URL.RawQuery = query.Encode()
 
 	u.auth.addHeader(request)
