@@ -18,7 +18,7 @@ const (
 	endpoint_search_activities = "/activitylist-service/activities/search/activities"
 
 	// Get activity by ID endpoint
-	endpoint_activity_filter_by_id = "/activity-service/activity"
+	endpoint_activity = "/activity-service/activity"
 
 	// Daily sleep endpoint
 	endpoint_daily_sleep = "/sleep-service/sleep/dailySleep"
@@ -28,4 +28,7 @@ const (
 
 	// Daily user summary endpoint
 	endpoint_daily_user_summary = "/usersummary-service/usersummary/daily"
+
+	// Daily Heart Rate
+	endpoint_daily_heart_rate = "/wellness-service/wellness/dailyHeartRate"
 )
