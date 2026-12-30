@@ -1,10 +1,12 @@
 package api
 
 import (
+	"context"
 	"fmt"
 	"io"
 	"log"
 	"net/http"
+	"time"
 )
 
 type auth struct {
@@ -43,4 +45,38 @@ func GetAccessToken(apiKey string) (*string, error) {
 	token := string(responseData)
 
 	return &token, nil
+}
+
+func AuthWithTokenRefresh(frequency time.Duration, apiKey *string, ctx context.Context) *GarminClient {
+	var gc GarminClient
+	token := make(chan string)
+
+	go func(frequency time.Duration, token chan<- string, apiKey *string, garminClient *GarminClient, ctx context.Context) {
+		tok, err := GetAccessToken(*apiKey)
+		if err != nil {
+			log.Fatal(err)
+		}
+
+		*garminClient = *NewGarminClient(tok)
+
+		expired := time.After(frequency)
+
+		for {
+			select {
+			case token <- *tok:
+			case <-expired:
+				log.Println("token refresh start")
+				tok, err := GetAccessToken(*apiKey)
+				if err != nil {
+					log.Fatal(err)
+				}
+				expired = time.After(frequency)
+				garminClient.auth.token = tok
+			case <-ctx.Done():
+				return
+			}
+		}
+	}(frequency, token, apiKey, &gc, ctx)
+
+	return &gc
 }

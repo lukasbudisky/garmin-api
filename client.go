@@ -1,6 +1,7 @@
 package api
 
 type GarminClient struct {
+	auth        *auth
 	Activity    activity
 	Sleep       sleep
 	Hrv         hrv
@@ -13,6 +14,8 @@ func NewGarminClient(token *string) *GarminClient {
 	}
 
 	gc := GarminClient{
+		auth: &auth,
+
 		Activity: &activityClient{
 			auth: &auth,
 		},

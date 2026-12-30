@@ -17,6 +17,9 @@ const (
 	// Search activities endpoint
 	endpoint_search_activities = "/activitylist-service/activities/search/activities"
 
+	// Get activity by ID endpoint
+	endpoint_activity_filter_by_id = "/activity-service/activity"
+
 	// Daily sleep endpoint
 	endpoint_daily_sleep = "/sleep-service/sleep/dailySleep"
 
