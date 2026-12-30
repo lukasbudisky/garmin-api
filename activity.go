@@ -13,6 +13,7 @@ type activity interface {
 	Search(start int, limit int) ([]ActivityOutput, error)
 	DateFilter(start time.Time, end time.Time) ([]ActivityOutput, error)
 	IdFilter(id string) (*json.RawMessage, error)
+	Workout(id string) (*json.RawMessage, error)
 }
 
 type activityClient struct {
@@ -165,7 +166,7 @@ func (a *activityClient) DateFilter(start time.Time, end time.Time) ([]ActivityO
 }
 
 func (a *activityClient) IdFilter(id string) (*json.RawMessage, error) {
-	url := fmt.Sprintf("%s://%s%s/%s", protocol, garmin_url, endpoint_activity_filter_by_id, id)
+	url := fmt.Sprintf("%s://%s%s/%s", protocol, garmin_url, endpoint_activity, id)
 
 	request, err := http.NewRequest(http.MethodGet, url, nil)
 	if err != nil {
@@ -187,6 +188,34 @@ func (a *activityClient) IdFilter(id string) (*json.RawMessage, error) {
 	responseData, err := io.ReadAll(response.Body)
 	if err != nil {
 		return nil, fmt.Errorf("cannot parse activities response data: %v", err)
+	}
+
+	return (*json.RawMessage)(&responseData), nil
+}
+
+func (a *activityClient) Workout(id string) (*json.RawMessage, error) {
+	url := fmt.Sprintf("%s://%s%s/%s/workouts", protocol, garmin_url, endpoint_activity, id)
+
+	request, err := http.NewRequest(http.MethodGet, url, nil)
+	if err != nil {
+		return nil, err
+	}
+
+	a.auth.addHeader(request)
+
+	response, err := http.DefaultClient.Do(request)
+	if err != nil {
+		return nil, err
+	}
+	defer response.Body.Close()
+
+	if err = httpStatusCodeError("get activities workout data", response); err != nil {
+		return nil, err
+	}
+
+	responseData, err := io.ReadAll(response.Body)
+	if err != nil {
+		return nil, fmt.Errorf("cannot parse activities workout response data: %v", err)
 	}
 
 	return (*json.RawMessage)(&responseData), nil
