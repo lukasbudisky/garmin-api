@@ -9,7 +9,7 @@ type GarminClient struct {
 	Wellness    wellness
 }
 
-func NewGarminClient(token *string) *GarminClient {
+func NewGarminClient(token string) *GarminClient {
 	auth := auth{
 		token: token,
 	}
