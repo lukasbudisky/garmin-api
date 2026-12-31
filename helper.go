@@ -7,8 +7,10 @@ import (
 )
 
 func (auth *auth) addHeader(request *http.Request) {
-	request.Header.Add("Authorization", fmt.Sprintf("Bearer %s", *auth.token))
+	auth.mu.Lock()
+	request.Header.Add("Authorization", fmt.Sprintf("Bearer %s", auth.token))
 	request.Header.Add("Content-Type", "application/json")
+	auth.mu.Unlock()
 }
 
 func httpStatusCodeError(name string, response *http.Response) error {
