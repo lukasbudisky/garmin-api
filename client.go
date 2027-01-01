@@ -7,6 +7,7 @@ type GarminClient struct {
 	Hrv         hrv
 	UserSummary userSummary
 	Wellness    wellness
+	FitnessAge  fitnessAge
 }
 
 func NewGarminClient(token string) *GarminClient {
@@ -30,6 +31,9 @@ func NewGarminClient(token string) *GarminClient {
 			auth: &auth,
 		},
 		Wellness: &wellnessClient{
+			auth: &auth,
+		},
+		FitnessAge: &fitnessAgeClient{
 			auth: &auth,
 		},
 	}

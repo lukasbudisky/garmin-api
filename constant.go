@@ -29,6 +29,12 @@ const (
 	// Daily user summary endpoint
 	endpoint_daily_user_summary = "/usersummary-service/usersummary/daily"
 
+	// Daily user summary endpoint
+	endpoint_hydratation = "/usersummary-service/stats/hydration/daily"
+
 	// Daily Heart Rate
 	endpoint_daily_heart_rate = "/wellness-service/wellness/dailyHeartRate"
+
+	// User fitness age
+	endpoint_fitness_age = "/fitnessage-service/fitnessage/v2"
 )
